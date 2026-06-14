@@ -1,0 +1,1 @@
+This file was created by the FireFunc self-hosted Claude Code runner during an end-to-end verification test.
