@@ -1,10 +1,10 @@
 const User = require("../models/user.model");
 
-// BUG: no email validation before calling User.create.
-// A request missing `email` causes Mongoose to throw a ValidationError
-// which is caught here and returned as 500 instead of 400.
 const createUser = async (req, res) => {
   try {
+    if (!req.body.email) {
+      return res.status(400).json({ message: "email is required" });
+    }
     const user = await User.create(req.body);
     res.status(201).json(user);
   } catch (error) {
