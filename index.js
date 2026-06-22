@@ -15,6 +15,11 @@ app.get('/', (req, res) => {
   res.send("Hello from Node API Server");
 });
 
+//health check
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 mongoose
   .connect(
     "mongodb+srv://mohammad65487:P4ygMjdirvQz5eXy@cluster0.c400hrg.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
