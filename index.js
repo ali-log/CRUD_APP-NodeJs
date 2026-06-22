@@ -15,6 +15,10 @@ app.get('/', (req, res) => {
   res.send("Hello from Node API Server");
 });
 
+app.get('/ping', (req, res) => {
+  res.type('text/plain').send('pong');
+});
+
 mongoose
   .connect(
     "mongodb+srv://mohammad65487:P4ygMjdirvQz5eXy@cluster0.c400hrg.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
